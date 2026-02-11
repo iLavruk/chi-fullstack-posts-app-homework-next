@@ -1,6 +1,8 @@
+'use client';
+
 import { useEffect, useState } from 'react';
 import { Alert, Empty, Space, Spin } from 'antd';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 
 import { exhibitActions } from '@/api';
 import { ControlBar, Pagination, Post } from '@/components';
@@ -8,7 +10,7 @@ import { EVENTS, MESSAGES, PAGE_SIZE, ROUTE_PATHS } from '@/constants';
 import type { Exhibit } from '@/types';
 
 const HomePage = () => {
-    const navigate = useNavigate();
+    const router = useRouter();
     const [exhibits, setExhibits] = useState<Exhibit[]>([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -56,17 +58,10 @@ const HomePage = () => {
             <ControlBar
                 title="My posts"
                 onRefresh={() => loadExhibits(page)}
-                onCreate={() => navigate(ROUTE_PATHS.NEW_POST)}
+                onCreate={() => router.push(ROUTE_PATHS.NEW_POST)}
             />
             {loading && <Spin />}
-            {error && (
-                <Alert
-                    type="error"
-                    message={error}
-                    showIcon
-                    style={{ marginBottom: 16 }}
-                />
-            )}
+            {error && <Alert type="error" message={error} showIcon style={{ marginBottom: 16 }} />}
             {!loading && !error && exhibits.length === 0 && (
                 <Empty description="You have no posts yet" />
             )}

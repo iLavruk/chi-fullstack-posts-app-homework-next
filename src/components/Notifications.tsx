@@ -1,6 +1,8 @@
+'use client';
+
 import { useEffect } from 'react';
 import { App as AntdApp } from 'antd';
-import { useLocation } from 'react-router-dom';
+import { usePathname } from 'next/navigation';
 
 import { EVENTS, NOTIFICATION_DURATION_MS, ROUTE_PATHS } from '@/constants';
 import { getSocket } from '@/services';
@@ -8,12 +10,14 @@ import type { NotificationPayload } from '@/types';
 
 const Notifications = () => {
     const { notification } = AntdApp.useApp();
-    const location = useLocation();
+    const pathname = usePathname();
 
     useEffect(() => {
         const socket = getSocket();
 
-        const handleNewPost = (payload: NotificationPayload & { user: string; message: string }) => {
+        const handleNewPost = (
+            payload: NotificationPayload & { user: string; message: string },
+        ) => {
             const description = `${payload.user} added a new post with description: ${payload.message}`;
 
             notification.info({
@@ -23,7 +27,7 @@ const Notifications = () => {
                 placement: 'topRight',
             });
 
-            if (location.pathname === ROUTE_PATHS.ROOT) {
+            if (pathname === ROUTE_PATHS.ROOT) {
                 window.dispatchEvent(new CustomEvent(EVENTS.POST_CREATED));
             }
         };
@@ -33,7 +37,7 @@ const Notifications = () => {
         return () => {
             socket.off('newPost', handleNewPost);
         };
-    }, [location.pathname, notification]);
+    }, [pathname, notification]);
 
     return null;
 };

@@ -1,3 +1,5 @@
+'use client';
+
 import { Pagination as AntPagination } from 'antd';
 
 type PaginationProps = {

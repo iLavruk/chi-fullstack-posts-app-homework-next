@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Formik } from 'formik';
 import { Alert, Button, Card, Form as AntForm, Input, Typography } from 'antd';
@@ -22,20 +24,10 @@ const NewPost = () => {
                     Create a New Post
                 </Typography.Title>
                 {error && (
-                    <Alert
-                        type="error"
-                        message={error}
-                        showIcon
-                        style={{ marginBottom: 16 }}
-                    />
+                    <Alert type="error" message={error} showIcon style={{ marginBottom: 16 }} />
                 )}
                 {success && (
-                    <Alert
-                        type="success"
-                        message={success}
-                        showIcon
-                        style={{ marginBottom: 16 }}
-                    />
+                    <Alert type="success" message={success} showIcon style={{ marginBottom: 16 }} />
                 )}
                 <Formik<NewPostValues>
                     initialValues={{ description: '', image: null }}
@@ -94,8 +86,14 @@ const NewPost = () => {
                             </AntForm.Item>
                             <AntForm.Item
                                 label="Description"
-                                validateStatus={touched.description && errors.description ? 'error' : ''}
-                                help={touched.description && errors.description ? errors.description : null}
+                                validateStatus={
+                                    touched.description && errors.description ? 'error' : ''
+                                }
+                                help={
+                                    touched.description && errors.description
+                                        ? errors.description
+                                        : null
+                                }
                             >
                                 <Input.TextArea
                                     name="description"

@@ -1,3 +1,5 @@
+'use client';
+
 import { Button, Space, Typography } from 'antd';
 
 type ControlBarProps = {
@@ -23,11 +25,7 @@ const ControlBar = ({ title, onRefresh, onCreate, createLabel = 'New Post' }: Co
                 {title}
             </Typography.Title>
             <Space>
-                {onRefresh && (
-                    <Button onClick={onRefresh}>
-                        Refresh
-                    </Button>
-                )}
+                {onRefresh && <Button onClick={onRefresh}>Refresh</Button>}
                 {onCreate && (
                     <Button type="primary" onClick={onCreate}>
                         {createLabel}

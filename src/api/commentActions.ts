@@ -14,7 +14,7 @@ const commentActions = {
     create: async (payload: CreateCommentPayload) => {
         const { data } = await axiosInstance.post<Comment>(
             `/api/exhibits/${payload.exhibitId}/comments`,
-            { text: payload.text }
+            { text: payload.text },
         );
         return data;
     },

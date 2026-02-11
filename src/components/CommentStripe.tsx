@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useState } from 'react';
 import { Alert, Button, Input, List, Space, Typography } from 'antd';
 
@@ -70,12 +72,7 @@ const CommentStripe = ({ exhibitId }: CommentStripeProps) => {
             {isOpen && (
                 <div style={{ marginTop: 8 }}>
                     {error && (
-                        <Alert
-                            type="error"
-                            message={error}
-                            showIcon
-                            style={{ marginBottom: 8 }}
-                        />
+                        <Alert type="error" message={error} showIcon style={{ marginBottom: 8 }} />
                     )}
                     <Space orientation="vertical" style={{ width: '100%' }} size="small">
                         <Input.TextArea
@@ -88,10 +85,7 @@ const CommentStripe = ({ exhibitId }: CommentStripeProps) => {
                             Add comment
                         </Button>
                     </Space>
-                    <Typography.Text
-                        type="secondary"
-                        style={{ display: 'block', marginTop: 12 }}
-                    >
+                    <Typography.Text type="secondary" style={{ display: 'block', marginTop: 12 }}>
                         Comments
                     </Typography.Text>
                     <List

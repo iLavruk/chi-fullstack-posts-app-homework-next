@@ -1,3 +1,5 @@
+'use client';
+
 import { Formik } from 'formik';
 import { Alert, Button, Card, Form as AntForm, Input, Typography } from 'antd';
 
@@ -19,19 +21,17 @@ const RegisterForm = () => {
             <Typography.Title level={3} style={{ marginBottom: 16 }}>
                 Register
             </Typography.Title>
-            {error && (
-                <Alert
-                    type="error"
-                    message={error}
-                    showIcon
-                    style={{ marginBottom: 16 }}
-                />
-            )}
+            {error && <Alert type="error" message={error} showIcon style={{ marginBottom: 16 }} />}
             <Formik<RegisterValues>
                 initialValues={{ username: '', password: '' }}
                 validate={validateAuth}
                 onSubmit={(values) => {
-                    dispatch(registerUser({ username: values.username.trim(), password: values.password }));
+                    dispatch(
+                        registerUser({
+                            username: values.username.trim(),
+                            password: values.password,
+                        }),
+                    );
                 }}
             >
                 {({ values, errors, touched, handleChange, handleBlur, handleSubmit }) => (

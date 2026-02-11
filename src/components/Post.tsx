@@ -1,3 +1,5 @@
+'use client';
+
 import { Button, Card, Space, Tag, Typography } from 'antd';
 
 import type { Exhibit } from '@/types';
@@ -14,8 +16,7 @@ type PostProps = {
 const Post = ({ exhibit, onDelete, showComments = true }: PostProps) => {
     const createdAt = formatDateTime(exhibit.createdAt);
     const title = exhibit.title ?? exhibit.description ?? `Exhibit #${exhibit.id}`;
-    const description =
-        exhibit.title && exhibit.description ? exhibit.description : undefined;
+    const description = exhibit.title && exhibit.description ? exhibit.description : undefined;
 
     const imageSrc = exhibit.imageUrl ? `${API_URL}${exhibit.imageUrl}` : undefined;
 
@@ -32,7 +33,12 @@ const Post = ({ exhibit, onDelete, showComments = true }: PostProps) => {
                     <img
                         src={imageSrc}
                         alt={title}
-                        style={{ width: '100%', maxHeight: 320, objectFit: 'cover', borderRadius: 6 }}
+                        style={{
+                            width: '100%',
+                            maxHeight: 320,
+                            objectFit: 'cover',
+                            borderRadius: 6,
+                        }}
                     />
                 )}
                 {description && (
@@ -45,8 +51,8 @@ const Post = ({ exhibit, onDelete, showComments = true }: PostProps) => {
                         {exhibit.user?.username
                             ? `User: ${exhibit.user.username}`
                             : exhibit.authorId !== undefined
-                                ? `Author ID: ${exhibit.authorId}`
-                                : 'User: —'}
+                              ? `Author ID: ${exhibit.authorId}`
+                              : 'User: —'}
                     </Typography.Text>
                     <Space size="middle">
                         {typeof exhibit.commentCount === 'number' && (
@@ -54,11 +60,9 @@ const Post = ({ exhibit, onDelete, showComments = true }: PostProps) => {
                                 Comments: {exhibit.commentCount}
                             </Typography.Text>
                         )}
-                    {createdAt && (
-                        <Typography.Text type="secondary">
-                            {createdAt}
-                        </Typography.Text>
-                    )}
+                        {createdAt && (
+                            <Typography.Text type="secondary">{createdAt}</Typography.Text>
+                        )}
                     </Space>
                 </Space>
                 {onDelete && (

@@ -1,13 +1,30 @@
-# CHI Posts App
+# CHI Posts App (Next.js)
 
-Single-page React application for browsing museum posts, managing your own posts, and receiving realtime notifications via WebSocket.
+Next.js App Router application for browsing museum posts, with SSR public feed and client-side auth areas.
 
 ## Features
-- Public feed with pagination
-- Auth (login/register) and protected routes
+
+- Server-side rendered public feed with pagination (`?page=`)
+- Auth (login/register) with client-side guards
 - Create and delete your posts
 - Comments on posts
-- Realtime notifications for new posts
+- Realtime notifications via WebSocket
 
-## Live Demo
-http://13.61.11.130/
+## Tech Stack
+
+- Next.js 14 + React 18
+- Redux Toolkit
+- Ant Design
+- Axios
+- Socket.io-client
+
+## Scripts
+
+- `npm install`
+- `npm run dev`
+- `npm run build`
+- `npm run start`
+
+## Configuration
+
+- API base URL is defined in `src/constants/apiUrl.ts`

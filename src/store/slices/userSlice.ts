@@ -7,15 +7,27 @@ import { type AuthPayload, type AuthResponse } from '@/types';
 type UserState = {
     token: string | null;
     isAuthenticated: boolean;
+    hydrated: boolean;
     loading: boolean;
     error: string | null;
 };
 
-const getInitialToken = () => localStorage.getItem('token');
+const setTokenInStorage = (token: string | null) => {
+    if (typeof window === 'undefined') {
+        return;
+    }
+
+    if (token) {
+        localStorage.setItem('token', token);
+    } else {
+        localStorage.removeItem('token');
+    }
+};
 
 const initialState: UserState = {
-    token: getInitialToken(),
-    isAuthenticated: Boolean(getInitialToken()),
+    token: null,
+    isAuthenticated: false,
+    hydrated: false,
     loading: false,
     error: null,
 };
@@ -29,7 +41,7 @@ const loginUser = createAsyncThunk<AuthResponse, AuthPayload, { rejectValue: str
         } catch {
             return thunkApi.rejectWithValue('Login failed');
         }
-    }
+    },
 );
 
 const registerUser = createAsyncThunk<AuthResponse, AuthPayload, { rejectValue: string }>(
@@ -41,9 +53,8 @@ const registerUser = createAsyncThunk<AuthResponse, AuthPayload, { rejectValue: 
         } catch {
             return thunkApi.rejectWithValue('Register failed');
         }
-    }
+    },
 );
-
 
 const userSlice = createSlice({
     name: 'user',
@@ -54,12 +65,15 @@ const userSlice = createSlice({
             state.isAuthenticated = false;
             state.loading = false;
             state.error = null;
-            localStorage.removeItem('token');
+            setTokenInStorage(null);
         },
         setToken(state, action: PayloadAction<string>) {
             state.token = action.payload;
             state.isAuthenticated = true;
-            localStorage.setItem('token', action.payload);
+            setTokenInStorage(action.payload);
+        },
+        setHydrated(state, action: PayloadAction<boolean>) {
+            state.hydrated = action.payload;
         },
     },
     extraReducers: (builder) => {
@@ -73,7 +87,7 @@ const userSlice = createSlice({
                 state.loading = false;
                 state.token = action.payload.access_token;
                 state.isAuthenticated = true;
-                localStorage.setItem('token', action.payload.access_token);
+                setTokenInStorage(action.payload.access_token);
             })
             .addCase(loginUser.rejected, (state, action) => {
                 state.loading = false;
@@ -89,7 +103,7 @@ const userSlice = createSlice({
                 state.loading = false;
                 state.token = action.payload.access_token;
                 state.isAuthenticated = true;
-                localStorage.setItem('token', action.payload.access_token);
+                setTokenInStorage(action.payload.access_token);
             })
             .addCase(registerUser.rejected, (state, action) => {
                 state.loading = false;
@@ -98,6 +112,6 @@ const userSlice = createSlice({
     },
 });
 
-export const { logout, setToken } = userSlice.actions;
+export const { logout, setToken, setHydrated } = userSlice.actions;
 export { loginUser, registerUser };
 export default userSlice.reducer;
